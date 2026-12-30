@@ -9,7 +9,10 @@ GitHub Actions: 의존성 설치, 자동 테스트, 배포용 빌드 모두 성�
 검증 실행: https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52680806606
 보안: 실제 .env, 의존성 및 빌드 산출물은 Git 추적 대상에서 제외됨.
 실제 Supabase: mission1-2-react-taskflow 프로젝트 ACTIVE_HEALTHY 확인. public.tasks 테이블과 사용자별 접근 정책 생성 성공. 비로그인 역할 SELECT 차단, 인증 역할 CRUD 권한 및 사용자 소유권 정책 확인.
-Supabase 시험 계정: 이메일 인증 완료 계정 1개 확인.
+Supabase 시험 계정: 이메일 인증 완료 및 실제 로그인 성공 확인.
 실제 PostgreSQL 역할 기반 검증: 인증 역할과 시험 계정 ID를 사용한 SQL 트랜잭션으로 할 일 등록·조회·수정·삭제 및 다른 사용자 접근 차단을 모두 성공적으로 확인. 테스트 데이터는 롤백 처리함. 이는 HTTP Auth 세션 검증과 별개임.
-실제 HTTP API 연동: 검증 스크립트 및 GitHub Actions 수동 워크플로(.github/workflows/live-verify.yml) 준비 완료. 로컬 환경 DNS 연결 문제로 실제 로그인·HTTP CRUD·로그아웃은 아직 실행하지 못함. 워크플로의 비밀 정보는 코드에 저장하지 않으며 시험용 Secret 등록 후 실행 예정.
+실제 HTTP API 연동: GitHub Actions 수동 워크플로(.github/workflows/live-verify.yml) 실행 성공. 실제 Supabase 로그인 및 사용자 확인, 목록·등록·조회·수정·삭제, 로그아웃 모두 통과. 서버에서 실제 시험 계정 로그인 기록 1건 및 남은 시험 데이터 0건 확인.
+실제 연동 검증 실행: https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52696667181
+실제 연동 검증 로그: https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52696667181/job/163086012920
+보안 후속 정리: 시험용 계정 정보와 공개 연결 정보는 GitHub Actions의 암호화된 Secret으로만 등록함. 삭제 시 GitHub 계정 재인증이 필요하여 Secret 제거는 보류됨. 소스 및 공개 로그에 비밀번호를 노출하지 않음.
 배포 주소 접속: 배포 미실시(확인된 미션 조건에서 필수 아님).
