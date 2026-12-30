@@ -8,4 +8,5 @@ GitHub 원격 업로드: 공개 main 브랜치의 첫 과제 커밋 fd5a22b0ae2e
 GitHub Actions: 의존성 설치, 자동 테스트, 배포용 빌드 모두 성공.
 검증 실행: https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52680806606
 보안: 실제 .env, 의존성 및 빌드 산출물은 Git 추적 대상에서 제외됨.
-미검증 사항: 실제 Supabase 프로젝트 URL 및 시험 계정 설정이 없어 실제 서버 로그인·CRUD 및 배포 주소에서의 접속은 아직 검증하지 못함.
+실제 Supabase: mission1-2-react-taskflow 프로젝트 ACTIVE_HEALTHY 확인. public.tasks 테이블과 사용자별 접근 정책 생성 성공. 비로그인 역할 SELECT 차단, 인증 역할 CRUD 권한 및 사용자 소유권 정책 확인.
+미검증 사항: 시험 계정이 아직 없어 실제 Supabase Auth 로그인·HTTP CRUD 및 배포 주소에서의 접속은 검증하지 못함.
