@@ -1,0 +1,28 @@
+name: TaskFlow 실제 Supabase 연동 검증
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: taskflow-live-verification
+  cancel-in-progress: false
+
+jobs:
+  live-supabase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 실제 로그인 및 CRUD 시험
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.TASKFLOW_TEST_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.TASKFLOW_TEST_SUPABASE_PUBLIC_KEY }}
+          TASKFLOW_TEST_EMAIL: ${{ secrets.TASKFLOW_TEST_EMAIL }}
+          TASKFLOW_TEST_PASSWORD: ${{ secrets.TASKFLOW_TEST_PASSWORD }}
+        run: node scripts/check-supabase.mjs
