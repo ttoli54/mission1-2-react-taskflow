@@ -40,6 +40,8 @@
 
 수동 워크플로 `TaskFlow 실제 Supabase 연동 검증`은 저장소 Actions Secrets에 `TASKFLOW_TEST_SUPABASE_URL`, `TASKFLOW_TEST_SUPABASE_PUBLIC_KEY`, `TASKFLOW_TEST_EMAIL`, `TASKFLOW_TEST_PASSWORD`를 임시 등록한 뒤 실행할 수 있습니다. 실제 공개 키와 시험 계정 정보는 코드나 공개 로그에 작성하지 않습니다. 검증 후 시험용 Secret을 제거할 수 있습니다.
 
+**실제 연동 검증 결과:** [GitHub Actions #1](https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52696667181)에서 실제 Supabase 로그인·사용자 확인·목록·등록·조회·수정·삭제·로그아웃을 모두 검증했습니다. 서버의 실제 로그인 기록과 시험 데이터 0건도 확인했습니다.
+
 ## 주의
 
-실제 Supabase 프로젝트에 tasks 테이블과 사용자별 소유권 분리(RLS)를 적용했습니다. 로그인한 사용자는 자신의 할 일만 접근할 수 있습니다. 민감한 개인정보는 저장하지 마세요. 자동 테스트는 모의 HTTP 요청을 사용하므로 실제 서버 인증 및 CRUD는 시험 계정으로 별도 확인해야 합니다.
+실제 Supabase 프로젝트에 tasks 테이블과 사용자별 소유권 분리(RLS)를 적용했습니다. 로그인한 사용자는 자신의 할 일만 접근할 수 있습니다. 민감한 개인정보는 저장하지 마세요. 자동 테스트는 모의 HTTP 요청으로 수행하며 실제 서버 인증 및 CRUD는 위의 별도 통합 테스트로 확인했습니다. 배포된 주소에서의 접속 시험은 진행하지 않았습니다.
