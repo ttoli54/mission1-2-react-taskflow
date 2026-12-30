@@ -36,6 +36,10 @@
 - 로그인 후 기존 목록·상세·등록·수정·삭제, 로딩·빈 상태·오류 재시도.
 - GitHub에 .env가 포함되지 않음.
 
+## GitHub에서 실제 연동 검증 실행(선택)
+
+수동 워크플로 `TaskFlow 실제 Supabase 연동 검증`은 저장소 Actions Secrets에 `TASKFLOW_TEST_SUPABASE_URL`, `TASKFLOW_TEST_SUPABASE_PUBLIC_KEY`, `TASKFLOW_TEST_EMAIL`, `TASKFLOW_TEST_PASSWORD`를 임시 등록한 뒤 실행할 수 있습니다. 실제 공개 키와 시험 계정 정보는 코드나 공개 로그에 작성하지 않습니다. 검증 후 시험용 Secret을 제거할 수 있습니다.
+
 ## 주의
 
 실제 Supabase 프로젝트에 tasks 테이블과 사용자별 소유권 분리(RLS)를 적용했습니다. 로그인한 사용자는 자신의 할 일만 접근할 수 있습니다. 민감한 개인정보는 저장하지 마세요. 자동 테스트는 모의 HTTP 요청을 사용하므로 실제 서버 인증 및 CRUD는 시험 계정으로 별도 확인해야 합니다.
