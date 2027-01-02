@@ -15,4 +15,4 @@ Supabase 시험 계정: 이메일 인증 완료 및 실제 로그인 성공 확�
 실제 연동 검증 실행: https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52696667181
 실제 연동 검증 로그: https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52696667181/job/163086012920
 보안 후속 정리: 시험용 계정 정보와 공개 연결 정보는 GitHub Actions의 암호화된 Secret으로만 등록함. 삭제 시 GitHub 계정 재인증이 필요하여 Secret 제거는 보류됨. 소스 및 공개 로그에 비밀번호를 노출하지 않음.
-배포 주소 접속: 미배포. 전체 미션 명세에 따라 외부 배포와 배포 환경 CRUD 검증은 필수이며 아직 미완료.
+배포 주소 접속: GitHub Pages 배포 성공 (https://ttoli54.github.io/mission1-2-react-taskflow/). 배포된 로그인 화면 및 프로젝트 안내 전환 확인. 배포 화면에서 직접 로그인 및 CRUD 검증은 추가 확인 필요.
