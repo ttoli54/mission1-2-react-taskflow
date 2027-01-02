@@ -76,7 +76,7 @@ npm install
 ```
 
 1. Supabase 프로젝트의 SQL Editor에서 `supabase/schema.sql`을 실행합니다.
-2. Authentication에서 이메일/비밀번호 인증을 활성화합니다. 이메일 확인을 사용하는 경우 개발 및 배포 주소의 `/login`을 Redirect URLs에 등록합니다.
+2. Authentication에서 이메일/비밀번호 인증을 활성화합니다. 이메일 확인을 사용하는 경우 로컬 개발 주소의 `/login`과 GitHub Pages 배포 루트 주소를 Redirect URLs에 등록합니다.
 3. `.env.example`을 `.env`로 복사하고 아래 환경변수를 설정합니다.
 
 ```dotenv
@@ -110,10 +110,11 @@ npm run preview
 | 실제 서버 CRUD | 등록·목록·상세·수정·삭제 통과 |
 | 사용자별 데이터 접근 제한 | 통과 |
 | 외부 배포 및 접속·페이지 이동 | 성공 |
-| 배포 화면에서 직접 로그인 후 CRUD | 별도 검증 필요 |
+| 배포 화면에서 직접 로그인 후 CRUD | 등록·목록·상세·수정·삭제 통과 |
+| 입력 검증·로딩·빈 화면·새로고침 로그인 유지 | 통과 |
 
 [자동 테스트 및 빌드 결과](https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52680806606) · [실제 서버 연동 검증](https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52696667181)
 
 자동 테스트는 모의 요청 기반이며 실제 인증과 CRUD는 별도의 통합 테스트로 확인했습니다. Supabase의 접근 정책을 통해 로그인한 사용자가 자신의 할 일만 조회하고 변경할 수 있습니다.
 
-GitHub Pages에서 무료 배포했습니다. [배포 실행 결과](https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/53264683545). 배포 사이트의 로그인 화면 및 프로젝트 안내 화면 전환을 확인했으며, 배포 화면에서 직접 로그인한 후 CRUD를 수행하는 검증은 아직 별도로 남아 있습니다.
+GitHub Pages에서 무료 배포했습니다. [배포 실행 결과](https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/53264683545). 배포 사이트에서 로그인, 페이지 전환, 필수 입력 검증, 임시 할 일 등록·목록·상세·수정·삭제 및 새로고침 후 로그인 상태 유지를 확인했습니다. 검증용 할 일은 삭제하여 빈 목록으로 복원했습니다. 로그인 정보는 공개 저장소에 기록하지 않습니다.
