@@ -5,7 +5,7 @@
 ## 프로젝트 링크
 
 - [소스 코드](https://github.com/ttoli54/mission1-2-react-taskflow)
-- 배포 URL: 미배포 (외부 접속 및 배포 환경 테스트 미완료)
+- [실행 웹사이트](https://ttoli54.github.io/mission1-2-react-taskflow/)
 
 ## 주요 기능
 
@@ -67,7 +67,7 @@ scripts/          # 실제 서버 연동 검증
 
 ## 로컬 실행 방법
 
-Node.js 22 이상과 npm이 필요합니다.
+Node.js 22 이상과 npm이 필요합니다. 배포 사이트는 GitHub Pages의 정적 호스팅 환경에 맞춰 해시 라우팅을 사용하고, 로컬에서는 기존 주소 체계를 사용합니다.
 
 ```bash
 git clone https://github.com/ttoli54/mission1-2-react-taskflow.git
@@ -109,10 +109,11 @@ npm run preview
 | 실제 Supabase 로그인 및 로그아웃 | 통과 |
 | 실제 서버 CRUD | 등록·목록·상세·수정·삭제 통과 |
 | 사용자별 데이터 접근 제한 | 통과 |
-| 배포 URL 접속 및 배포 환경 CRUD | 미실시 |
+| 외부 배포 및 접속·페이지 이동 | 성공 |
+| 배포 화면에서 직접 로그인 후 CRUD | 별도 검증 필요 |
 
 [자동 테스트 및 빌드 결과](https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52680806606) · [실제 서버 연동 검증](https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52696667181)
 
 자동 테스트는 모의 요청 기반이며 실제 인증과 CRUD는 별도의 통합 테스트로 확인했습니다. Supabase의 접근 정책을 통해 로그인한 사용자가 자신의 할 일만 조회하고 변경할 수 있습니다.
 
-외부 배포와 배포 주소에서의 검증은 아직 진행되지 않았습니다. 따라서 배포 URL을 요구하는 과제 조건은 남아 있습니다.
+GitHub Pages에서 무료 배포했습니다. [배포 실행 결과](https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/53264683545). 배포 사이트의 로그인 화면 및 프로젝트 안내 화면 전환을 확인했으며, 배포 화면에서 직접 로그인한 후 CRUD를 수행하는 검증은 아직 별도로 남아 있습니다.
