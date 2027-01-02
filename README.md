@@ -1,47 +1,118 @@
-# 미션1-2 React TaskFlow — 보너스 과제
+# TaskFlow — React SPA 할 일 관리
 
-기존 필수 과제와 별도 복사본입니다. 기존 할 일 CRUD, 검색, 상태 필터, 비동기 화면 및 라우팅을 유지했습니다.
+미션 1-2의 React SPA 프로젝트입니다. 일상적인 할 일을 등록하고, 진행 상태와 우선순위에 따라 관리할 수 있는 서비스입니다. React의 컴포넌트 구조, 상태 관리, 이벤트 처리와 비동기 데이터 흐름을 중심으로 구현했습니다.
 
-## 실행 방법
+## 프로젝트 링크
 
-1. Node.js 및 npm을 설치합니다.
-2. 프로젝트 폴더에서 npm install을 실행합니다.
-3. .env.example을 .env로 복사하고 Supabase 연결 정보를 설정합니다.
-4. npm run dev를 실행합니다.
-5. npm test 및 npm run build로 확인합니다.
+- [소스 코드](https://github.com/ttoli54/mission1-2-react-taskflow)
+- 배포 URL: 미배포 (외부 접속 및 배포 환경 테스트 미완료)
 
-## Supabase 설정
+## 주요 기능
 
-1. 기존 필수 과제 DB의 정책을 보존하려면 별도의 학습 프로젝트를 만듭니다.
-2. SQL Editor에서 supabase/schema.sql 전체를 실행합니다.
-3. Authentication에서 이메일/비밀번호 공급자를 활성화합니다. 이메일 확인을 사용하면 URL Configuration에 개발/배포 주소의 /login 콜백 URL을 허용합니다.
-4. 공개 Project URL 및 publishable 또는 anon key를 .env의 VITE_SUPABASE_URL과 VITE_SUPABASE_ANON_KEY에 입력합니다. service_role/secret key는 사용하지 않습니다.
-5. 개발 서버를 재시작하고 회원가입 또는 시험 계정으로 로그인합니다.
+- 할 일 목록·상세 조회, 등록, 수정, 삭제
+- 검색 및 진행 상태 필터, 진행 현황 요약
+- 입력값 검증, 제출 중 상태 표시, 요청 실패 안내
+- 로딩·오류·빈 데이터 화면 및 재시도 기능
+- 이메일 회원가입·로그인·로그아웃, 로그인 유지 및 보호 라우트
+- 사용자별 할 일 데이터 분리
 
-.env는 GitHub에 올리지 않으며 Vercel/Netlify 배포 시 환경변수를 별도로 등록합니다.
+## 기술 스택
 
-## 보너스 기능
+| 구분 | 사용 기술 |
+| --- | --- |
+| 프론트엔드 | React 18, JavaScript, CSS |
+| 라우팅 | React Router DOM 6 |
+| 빌드 | Vite 6 |
+| 백엔드 | Supabase PostgreSQL, REST API, Auth |
+| 검증 | Node.js 테스트, GitHub Actions |
 
-- 전역 상태: AuthProvider와 useAuth Context로 로그인 사용자를 공유하며 기존 전역 알림도 유지.
-- 성능 최적화: TaskListPage 검색·필터 및 Home 통계의 useMemo, TaskCard의 React.memo, 로그인 Context의 useMemo/useCallback 적용.
-- 인증: Supabase Auth REST API 이메일 로그인·회원가입·세션 갱신·로그아웃, 인증 사용자 토큰을 CRUD에 전달. ProtectedRoute로 /, /tasks, /tasks/new, /tasks/:id, /tasks/:id/edit 보호. 로그인 성공 후 최초 접근 경로 복귀. /login과 /about 공개.
+## 페이지 구성
 
-## 실제 실행 시 확인
+| 경로 | 역할 |
+| --- | --- |
+| / | 진행 현황 대시보드 |
+| /login | 로그인 및 회원가입 |
+| /tasks | 목록, 검색, 상태 필터 |
+| /tasks/new | 할 일 등록 |
+| /tasks/:id | 할 일 상세 조회 및 삭제 |
+| /tasks/:id/edit | 할 일 수정 |
+| /about | 서비스 소개 |
+| 그 외 | Not Found 페이지 |
 
-- GitHub의 main 브랜치에 업로드하면 GitHub Actions에서 의존성 설치, 자동 테스트 및 빌드를 실행합니다. 이 검증은 실제 Supabase 로그인 검증과는 별개입니다.
-- 실제 Supabase 연결을 검증하려면 .env에 기존 두 공개 환경변수와 시험 계정용 TASKFLOW_TEST_EMAIL, TASKFLOW_TEST_PASSWORD를 설정한 뒤 Node.js 22 이상에서 npm run test:integration을 실행합니다. 시험용 할 일을 잠시 등록·조회·수정·삭제하고 로그아웃합니다. 시험 계정 비밀번호는 VITE_ 접두사를 붙이지 않으며 GitHub에 올리지 않습니다.
+로그인하지 않은 사용자에게는 보호된 페이지 대신 로그인 화면이 표시됩니다.
 
-- 잘못된 로그인 오류 표시, 로그인 성공, 새로고침 로그인 유지 및 로그아웃.
-- 비로그인 상태에서 보호된 주소로 직접 이동하면 /login으로 변경.
-- 로그인 후 기존 목록·상세·등록·수정·삭제, 로딩·빈 상태·오류 재시도.
-- GitHub에 .env가 포함되지 않음.
+## 프로젝트 구조
 
-## GitHub에서 실제 연동 검증 실행(선택)
+```text
+src/
+├── pages/        # 라우트별 화면
+├── components/   # 공통 UI, 폼, 인증 및 알림
+├── hooks/        # 비동기 데이터 조회와 재시도
+├── lib/          # API 요청, 세션 및 데이터 검증
+├── App.jsx       # 라우트 정의
+└── styles.css
+supabase/
+└── schema.sql    # 테이블 및 접근 정책
+tests/            # 자동 테스트
+scripts/          # 실제 서버 연동 검증
+```
 
-수동 워크플로 `TaskFlow 실제 Supabase 연동 검증`은 저장소 Actions Secrets에 `TASKFLOW_TEST_SUPABASE_URL`, `TASKFLOW_TEST_SUPABASE_PUBLIC_KEY`, `TASKFLOW_TEST_EMAIL`, `TASKFLOW_TEST_PASSWORD`를 임시 등록한 뒤 실행할 수 있습니다. 실제 공개 키와 시험 계정 정보는 코드나 공개 로그에 작성하지 않습니다. 검증 후 시험용 Secret을 제거할 수 있습니다.
+## React 상태와 데이터 흐름
 
-**실제 연동 검증 결과:** [GitHub Actions #1](https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52696667181)에서 실제 Supabase 로그인·사용자 확인·목록·등록·조회·수정·삭제·로그아웃을 모두 검증했습니다. 서버의 실제 로그인 기록과 시험 데이터 0건도 확인했습니다.
+- **폼 입력:** TaskForm에서 입력값, 검증 오류, 제출 중 상태를 관리합니다. 입력값은 controlled input으로 연결하고 필수값과 길이를 검증합니다.
+- **데이터 조회:** useTasks와 useTaskDetail에서 목록·상세 조회를 담당합니다. 공통 useQuery 훅의 useEffect는 조회 함수 또는 재시도 상태가 바뀌면 요청하고, 화면이 전환되면 이전 요청을 취소합니다.
+- **공통 UI:** StatePanel로 로딩·오류·빈 화면을 통일하고, Button, FormField, Layout, PageHeading, StatCard, StatusBadge, TaskCard, TaskForm 등 재사용 컴포넌트에 props를 전달합니다.
+- **이벤트와 렌더링:** 검색·필터 변경 시 목록이 달라지고, 폼 입력 시 입력 상태와 오류 표시가 갱신됩니다. 저장 성공 시 알림과 상세 화면이 표시되며 삭제 성공 시 목록으로 이동합니다.
+- **전역 상태 및 성능:** AuthProvider와 NoticeProvider에서 로그인 사용자와 알림을 공유합니다. useMemo로 목록 필터 및 통계를 계산하고 React.memo로 TaskCard를 메모이제이션합니다. useCallback으로 조회 및 인증 함수의 참조를 관리합니다.
 
-## 주의
+## 로컬 실행 방법
 
-실제 Supabase 프로젝트에 tasks 테이블과 사용자별 소유권 분리(RLS)를 적용했습니다. 로그인한 사용자는 자신의 할 일만 접근할 수 있습니다. 민감한 개인정보는 저장하지 마세요. 자동 테스트는 모의 HTTP 요청으로 수행하며 실제 서버 인증 및 CRUD는 위의 별도 통합 테스트로 확인했습니다. 배포된 주소에서의 접속 시험은 진행하지 않았습니다.
+Node.js 22 이상과 npm이 필요합니다.
+
+```bash
+git clone https://github.com/ttoli54/mission1-2-react-taskflow.git
+cd mission1-2-react-taskflow
+npm install
+```
+
+1. Supabase 프로젝트의 SQL Editor에서 `supabase/schema.sql`을 실행합니다.
+2. Authentication에서 이메일/비밀번호 인증을 활성화합니다. 이메일 확인을 사용하는 경우 개발 및 배포 주소의 `/login`을 Redirect URLs에 등록합니다.
+3. `.env.example`을 `.env`로 복사하고 아래 환경변수를 설정합니다.
+
+```dotenv
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_OR_PUBLISHABLE_KEY
+```
+
+4. 아래 명령으로 실행합니다.
+
+```bash
+npm run dev
+```
+
+터미널에서 안내하는 로컬 주소에 접속한 후 회원가입 또는 로그인합니다.
+
+```bash
+npm test
+npm run build
+npm run preview
+```
+
+실제 `.env`는 Git 추적 대상에서 제외합니다. 프론트엔드에는 공개용 키만 사용하며 관리자 키를 저장하지 않습니다. 배포 시 서비스 환경변수에 동일한 공개 연결 정보를 등록해야 합니다.
+
+## 검증 결과
+
+| 검증 항목 | 결과 |
+| --- | --- |
+| 자동 테스트 | 12개 통과 |
+| 프로덕션 빌드 | 성공 |
+| 실제 Supabase 로그인 및 로그아웃 | 통과 |
+| 실제 서버 CRUD | 등록·목록·상세·수정·삭제 통과 |
+| 사용자별 데이터 접근 제한 | 통과 |
+| 배포 URL 접속 및 배포 환경 CRUD | 미실시 |
+
+[자동 테스트 및 빌드 결과](https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52680806606) · [실제 서버 연동 검증](https://github.com/ttoli54/mission1-2-react-taskflow/actions/runs/52696667181)
+
+자동 테스트는 모의 요청 기반이며 실제 인증과 CRUD는 별도의 통합 테스트로 확인했습니다. Supabase의 접근 정책을 통해 로그인한 사용자가 자신의 할 일만 조회하고 변경할 수 있습니다.
+
+외부 배포와 배포 주소에서의 검증은 아직 진행되지 않았습니다. 따라서 배포 URL을 요구하는 과제 조건은 남아 있습니다.
